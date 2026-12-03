@@ -23,14 +23,18 @@ Then install it into the running profile with **Plugins** > **Add plugin** and t
 
 No build step is needed; the published files are plain JavaScript.
 
-```
-plugin_manager  install_bundle  target: github:Saisui/dsh-dark-mode
-```
-
-For a reproducible install, pin the full commit so the plugin can be updated later through the normal update path:
+Pinned commit (recommended; verified against DSH 0.2.3-alpha.3 — no Git required):
 
 ```
-plugin_manager  install_bundle  target: github:Saisui/dsh-dark-mode#<40-character-sha>
+plugin_manager  install_bundle  target: https://github.com/Saisui/dsh-dark-mode/archive/e2aa69c24cbf6f6e777a4b2e563c6c2b031ea79e.tar.gz
 ```
+
+Rolling `main`:
+
+```
+plugin_manager  install_bundle  target: https://github.com/Saisui/dsh-dark-mode/archive/refs/heads/main.tar.gz
+```
+
+A Git spec such as `github:Saisui/dsh-dark-mode#<sha>` also works, but DSH first runs a bounded `git ls-remote` pre-check (5 s by default). On a network where Git is slow or stalls, use an archive URL above, or raise `githubConnectionTimeoutMs` on the plugin-manager row.
 
 Requires DSH `^0.2.3-alpha.3`.
