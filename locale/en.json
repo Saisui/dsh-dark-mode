@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Dark mode switch",
+    "description": "Adds a light/dark switch at the foot of the sidebar, beside Settings. In the expanded sidebar it is a labelled row (Light / Dark); in the collapsed rail it is a 36 px round button. Click it to flip the web GUI between the light and dark appearance; the choice is saved as the normal theme preference. Use Settings > General to follow the system theme instead."
+  }
+}
